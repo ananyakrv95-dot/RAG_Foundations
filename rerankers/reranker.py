@@ -2,7 +2,7 @@ from llama_index.core.postprocessor import SentenceTransformerRerank
 from llama_index.core import QueryBundle
 
 
-def create_rerank(top_n=3):
+def create_reranker(top_n=3):
     return SentenceTransformerRerank(
         model="cross-encoder/ms-marco-MiniLM-L-2-v2",
         top_n=top_n,
