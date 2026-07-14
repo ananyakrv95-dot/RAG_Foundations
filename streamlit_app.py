@@ -28,6 +28,7 @@ if st.button("Process Documents"):
     if not uploaded_files:
         st.warning("Please upload at least one file.")
     else:
+        PATH_DATA_DIR.mkdir(parents=True, exist_ok=True)
         # Save files inside the existing data folder
         for uploaded_file in uploaded_files:
             safe_file_name = Path(uploaded_file.name).name
@@ -52,35 +53,35 @@ if st.button("Process Documents"):
             st.session_state.pipeline = None
             st.error(f"Unable to process documents: {error}")
 
-    if st.session_state.pipeline is not None:
+if st.session_state.pipeline is not None:
 
-        question = st.text_input(
-            "Ask a question about documents"
-        )
+    question = st.text_input(
+        "Ask a question about documents"
+    )
 
-        if st.button("Ask"):
-            if not question.strip():
-                st.warning("Please enter a question.")
-            else:
-                try:
-                    with st.spinner("Searching Documents..."):
-                        answer, sources = answer_question(
-                            pipeline=st.session_state.pipeline,
-                            question=question,
-                        )
-                    
-                    st.subheader("Answer")
-                    st.write(answer)
-
-
-                    if sources:
-                        st.caption(
-                             "Sources: " + ", ".join(sources)
-                        )
-                except Exception as error:
-                    st.error(
-                         f"Unable to answer the question: {error}"
+    if st.button("Ask"):
+        if not question.strip():
+            st.warning("Please enter a question.")
+        else:
+            try:
+                with st.spinner("Searching Documents..."):
+                    answer, sources = answer_question(
+                        pipeline=st.session_state.pipeline,
+                        question=question,
                     )
+                
+                st.subheader("Answer")
+                st.write(answer)
+
+
+                if sources:
+                    st.caption(
+                            "Sources: " + ", ".join(sources)
+                    )
+            except Exception as error:
+                st.error(
+                        f"Unable to answer the question: {error}"
+                )
                    
                     
 

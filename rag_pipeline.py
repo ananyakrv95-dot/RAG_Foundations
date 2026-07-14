@@ -46,7 +46,7 @@ def create_rag_pipeline(
         persist_dir=str(persist_dir),
     )
 
-    reranker = create_rerank(
+    reranker = create_reranker(
         top_n=RERANK_TOP_N,
     )
 

@@ -32,4 +32,4 @@ def generate_answer_from_context(question: str, context_chunks: list[str], llm,)
     response = llm.complete(final_prompt)
 
 
-    return(response)
+    return response.text
