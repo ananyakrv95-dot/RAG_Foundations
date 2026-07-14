@@ -1,4 +1,8 @@
 from llama_index.core import PromptTemplate
+from llama_index.llms.ollama import Ollama
+
+def create_llm(model_name: str = "llama3.2:3b"):
+    return Ollama(model=model_name, request_timeout=120.0,)
 
 def generate_answer_from_context(question: str, context_chunks: list[str], llm,) -> str:
 

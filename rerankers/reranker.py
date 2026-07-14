@@ -11,7 +11,7 @@ def create_rerank(top_n=3):
 def rerank_nodes(reranker, question, retrieved_nodes):
     query_bundle = QueryBundle(query_str=question)
 
-    rturn reranker.postprocess_nodes(
+    return reranker.postprocess_nodes(
         retrieved_nodes,
         query_bundle=query_bundle,
     )

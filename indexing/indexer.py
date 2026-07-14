@@ -1,5 +1,6 @@
 from llama_index.core import VectorStoreIndex, StorageContext, load_index_from_storage
 from llama_index.core.vector_stores import SimplevectorStore
+from pathlib import Path
 
 
 def build_index(chunks, embed_model):
@@ -15,12 +16,12 @@ def retrieve(index, question, top_k=3):
     return rretriever.retrieve(question)
 
 
-def build_indexing(nodes, embed_model):
-    PERSIST_DIR="./storage"
+def build_or_load_index(nodes, embed_model, persist_dir):
+    
 
-    if os.path.exists(PERSIST_DIR):
+    if os.path.exists(persist_dir):
         print("Loading existing index from disk...")
-        storage_context = StorageContext.from_defaults(persist_dir=PERSIST_DIR)
+        storage_context = StorageContext.from_defaults(persist_dir=persist_dir)
         index = load_index_from_storage(storage_context, embed_model=embed_model)
     else:
          print("Creating new index and persisting it...")
@@ -34,6 +35,6 @@ def build_indexing(nodes, embed_model):
             storage_context=storage_context
         )
 
-        index.storage_context.persist(persist_dir=PERSIST_DIR)
+        index.storage_context.persist(persist_dir=persist_dir)
 
-    return index
+    return index 
