@@ -30,7 +30,7 @@ if st.button("Process Documents"):
     else:
         # Save files inside the existing data folder
         for uploaded_file in uploaded_files:
-            safe_file_name = Path(upload_file.name).name
+            safe_file_name = Path(uploaded_file.name).name
             file_path = PATH_DATA_DIR / safe_file_name
 
             file_path.write_bytes(
@@ -47,7 +47,7 @@ if st.button("Process Documents"):
         try:
             with st.spinner("Processing Documents..."):
                 st.session_state.pipeline = create_rag_pipeline()
-             st.success("Documents processed successfully.")
+                st.success("Documents processed successfully.")
         except Exception as error:
             st.session_state.pipeline = None
             st.error(f"Unable to process documents: {error}")
